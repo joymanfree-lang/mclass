@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spring Boot 테스트 페이지</title>
-    <!-- 1. 인터넷 연결 환경용 Bootstrap 5 CDN -->
-    <link href="https://jsdelivr.net" rel="stylesheet">
-    
-    <!-- 2. 오프라인/폐쇄망 환경일 경우 위 CDN 줄을 지우고 아래 주석을 해제해 사용하세요 -->
-    <!-- <link rel="stylesheet" href="/css/bootstrap.min.css"> -->
+    <!-- 오프라인 환경용 로컬 Bootstrap CSS 참조 -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
 </head>
 <body class="bg-light">
     <div class="container py-5">
@@ -30,7 +27,7 @@
                     <h5 class="text-secondary">Spring Boot 3 정적 파일 서빙 성공</h5>
                 </div>
 
-                <!-- 새로고침 시간 표시 영역 (Bootstrap 알림 박스 및 파란색 강조 적용) -->
+                <!-- 새로고침 시간 표시 영역 -->
                 <div class="alert alert-info mb-0 d-flex justify-content-between align-items-center">
                     <strong>마지막 새로고침 시간:</strong>
                     <span id="refresh-time" class="text-primary fw-bold fs-5"></span>
