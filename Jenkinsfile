@@ -15,7 +15,7 @@ pipeline {
         REMOTE_HOST = "43.200.73.67"   // 원격(spring) 서버 프라이빗 IP 또는 탄력적 IP 
 
         REMOTE_DIR = "/home/ec2-user/deploy"    // spring 서버의 배포 경로
-        // SSH_CREDENTIALS_ID = ""
+        SSH_CREDENTIALS_ID = "7e399300-8b4f-4938-9cda-53335217d169" // jenkins > settings > credential 에 확인
     }
 
     stages {
@@ -36,9 +36,22 @@ pipeline {
         stage('Prepare jar file') {
             steps {
                 // 빌드 결과물 demo-0.0.1-SNAPSHOT.jar를 app.jar라는 고정 이름으로 복사
+                // 즉, jenkins 서버에서 /var/lib/jenkins/workspace/Deploy-Pipeline/app.jar 에 복사된다.
                 sh 'cp target/demo-0.0.1-SNAPSHOT.jar ${JAR_FILE_NAME}'
 
             }
         }
+
+        stage('copy to remote server(spring server)') {
+            steps {
+                sshagent (credentials: [env.SSH_CREDENTIALS_ID]) {
+                    sh "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ${REMOTE_USER}@${REMOTE_HOST} \"mkdir -p ${REMOTE_DIR}\""
+
+                    sh "scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ${JAR_FILE_NAME} Dockerfile ${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_DIR}/"
+                }
+            }
+
+        }
     }
+
 }
