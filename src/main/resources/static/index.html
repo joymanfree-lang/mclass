@@ -13,5 +13,26 @@
     <p>2026-12-13-12:12 - 수정 3</p>
     <h1>Spring Boot 2 정적 파일 서빙 성공</h1>
     <h1>Spring Boot 3 정적 파일 서빙 성공</h1>
+
+    <!-- 새로고침 시간이 표시될 영역 -->
+    <p><strong>마지막 새로고침 시간:</strong> <span id="refresh-time"></span></p>
+
+    <script>
+        function updateRefreshTime() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            const formattedTime = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+            document.getElementById('refresh-time').textContent = formattedTime;
+        }
+
+        // 페이지 로드(F5 새로고침) 시 실행
+        updateRefreshTime();
+    </script>
 </body>
 </html>
